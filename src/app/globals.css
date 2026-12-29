@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Charte officielle HABIBI MTC */
+  --color-brand-royal: #1E1F89;
+  --color-brand-royal-dark: #141566;
+  --color-brand-royal-light: #2E30A6;
+  --color-brand-coral: #F35C52;
+  --color-brand-red: #DB2932;
+  --color-brand-orange: #FAA027;
+  --color-brand-black: #050404;
+  --color-brand-white: #FDFCFC;
+
+  --color-surface: #FDFCFC;
+  --color-surface-muted: #F5F5FA;
+  --color-surface-border: #E5E7F0;
+
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-outfit), "Outfit", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --brand-royal: #1E1F89;
+  --brand-coral: #F35C52;
+  --brand-red: #DB2932;
+  --brand-orange: #FAA027;
+  --brand-black: #050404;
+  --brand-white: #FDFCFC;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--brand-white);
+  color: var(--brand-black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-royal);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(30, 31, 137, 0.14);
+  color: #1E1F89;
+}
+
+/* Grille architecturale subtile */
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 31, 137, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 31, 137, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Dégradé animé fluide aux couleurs HABIBI MTC */
+@keyframes gradient-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-brand-animated-gradient {
+  background: linear-gradient(
+    125deg,
+    rgba(30, 31, 137, 0.08),
+    rgba(253, 252, 252, 0.96),
+    rgba(243, 92, 82, 0.06),
+    rgba(250, 160, 39, 0.07),
+    rgba(253, 252, 252, 0.98)
+  );
+  background-size: 260% 260%;
+  animation: gradient-drift 16s ease infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0);
+  }
+}
+
+@keyframes float-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@keyframes spin-very-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.07);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 10.5s ease-in-out infinite;
+}
+
+.animate-spin-very-slow {
+  animation: spin-very-slow 45s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 9s ease-in-out infinite;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Respect strict de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bg-brand-animated-gradient,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-spin-very-slow,
+  .animate-pulse-ring,
+  .animate-marquee {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
